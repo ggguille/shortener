@@ -1,0 +1,19 @@
+# Default owner for everything in the repo
+* @ggguille
+
+# CI/workflow configuration
+/.github/ @ggguille
+
+# IaC
+/.infra/ @ggguille
+
+# Agents and Factory rules
+/CLAUDE.md              @ggguille
+/.claude/               @ggguille
+/openspec/config.yaml   @ggguille
+
+# Security policies
+/SECURITY.md            @ggguille
+
+# Dependencies
+/pom.xml                @ggguille
