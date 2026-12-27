@@ -1,0 +1,57 @@
+name: Feature
+description: Propose a new capability or a change in behaviour
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is the input for `/openspec-propose`. Describe what and why, not how.
+        Use the terms in `docs/glossary.md`. Do not include secrets, tokens or personal data.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be possible, for whom, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: One scenario per behaviour, including the rejection paths.
+      placeholder: |
+        - GIVEN a disabled link, WHEN a visitor opens its short code, THEN the response is the same as for a missing link.
+    validations:
+      required: true
+  - type: dropdown
+    id: bounded-context
+    attributes:
+      label: Affected bounded context
+      description: If you select more than one, explain why in the goal.
+      multiple: true
+      options:
+        - links
+        - stats
+        - New context (describe it in the goal)
+    validations:
+      required: true
+  - type: checkboxes
+    id: stride
+    attributes:
+      label: Security risks (STRIDE)
+      description: Select every threat this feature creates or changes.
+      options:
+        - label: Spoofing (pretending to be someone else, such as the owner)
+        - label: Tampering (unauthorised changes to data)
+        - label: Repudiation (actions that cannot be traced)
+        - label: Information disclosure (exposing data or internal details)
+        - label: Denial of service (exhausting resources or blocking access)
+        - label: Elevation of privilege (doing more than allowed)
+  - type: textarea
+    id: security-details
+    attributes:
+      label: Security risk details
+      description: Explain each selected threat and its possible mitigation. If you selected none, explain why.
+    validations:
+      required: true
