@@ -1,0 +1,46 @@
+name: Bug
+description: Report something that does not work as expected
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not report security vulnerabilities here.** Use [private vulnerability reporting](https://github.com/ggguille/shortener/security/advisories/new) instead.
+        Remove secrets, tokens and personal data from logs and examples.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include error messages or relevant log lines, if any.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Where it happens. Remove the lines that do not apply.
+      value: |
+        - Local or Azure:
+        - Commit or branch:
+        - OS:
+        - Java version:
+        - Browser or HTTP client:
+    validations:
+      required: true

@@ -1,0 +1,43 @@
+# openspec/config.yaml - shortener
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Product: URL shortener with click statistics. Public redirect, management API only for the owner.
+  Stack: Java 25, Maven, Quarkus (quarkus-azure-functions), Azure Functions Flex Consumption,
+  Azure Table Storage + Queue Storage, Bicep, GitHub Actions with OIDC.
+  Architecture: Domain-Driven Design + functional core / imperative shell. Follow the
+  ddd-fcis skill in .claude/skills/ddd-fcis/SKILL.md.
+  Bounded contexts: links (create, resolve, disable, delete short links) and
+  stats (aggregate clicks per link and day). Glossary: docs/glossary.md.
+  Development: strict TDD with Superpowers (test first, RED-GREEN-REFACTOR).
+  Security: OWASP ASVS level 2, no secrets anywhere, Managed Identity, least privilege.
+  Code, commits and specs in English; discussion with the owner in Spanish.
+
+rules:
+  proposal:
+    - Name the bounded context(s) affected; a change that touches two contexts explains why.
+    - Add a Security section with the STRIDE threats this change creates or changes.
+    - State what is out of scope.
+  specs:
+    - One capability per bounded context (openspec/specs/links, openspec/specs/stats).
+    - Use the terms of docs/glossary.md; add new terms to the glossary in the same change.
+    - Every requirement has at least one scenario in GIVEN/WHEN/THEN form, including the rejection paths.
+  design:
+    - Include a "Domain model" section - aggregates, value objects, domain events, glossary changes.
+    - Include a "Core / shell split" section - new or changed pure functions in domain/, ports, adapters.
+    - Time, randomness and id generation are inputs to the core, produced by the shell.
+    - Record any decision with lasting impact as an ADR in docs/adr/.
+  tasks:
+    - Order tasks core first - value objects, core functions, use cases with in-memory fakes, adapters, wiring, infra.
+    - Every task names the failing test written first and the scenario it covers.
+    - Include a task to extend the ArchUnit test when a new package or context appears.
+
+operations:
+  apply:
+    guidance:
+      - Implementation is done with Superpowers (writing-plans, then subagent-driven-development with test-driven-development), not with /openspec-apply-change.
+      - Run ./mvnw -q test for the touched context before the full ./mvnw verify.
+  archive:
+    guidance:
+      - Before archiving, run /openspec-verify-change and confirm the glossary and ADRs are up to date.
