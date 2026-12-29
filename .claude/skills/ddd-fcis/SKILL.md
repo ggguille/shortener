@@ -71,7 +71,12 @@ The ArchUnit test (`src/test/java/.../ArchitectureTest.java`) must check at leas
 - classes in `..domain..` depend only on `java..` and other `..domain..` classes of the same context;
 - `..domain..` classes are records, sealed interfaces, enums or final utility classes;
 - `..adapters..` are not accessed from `..domain..` or `..application..`;
-- no package of one context imports `..domain..` of another context.
+- no package of one context imports `..domain..` of another context;
+- `..domain..` classes never obtain time, randomness or environment themselves: no `now()` of
+  `java.time`, `Clock.system*`, `Clock.tickMillis/tickSeconds/tickMinutes`, `new Date()`,
+  `UUID.randomUUID`, `Math.random`, `StrictMath.random`, `Collections.shuffle(list)`, `Random`,
+  `SecureRandom`, `ThreadLocalRandom`, `SplittableRandom`, `RandomGenerator`,
+  `RandomGeneratorFactory`, `System` or `Runtime`. The shell passes those values as parameters.
 
 ## 4. How this plugs into the workflow
 
