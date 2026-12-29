@@ -1,53 +1,66 @@
-# Java
-*.class
-*.jar
-*.war
-*.ear
-*.nar
-hs_err_pid*
-replay_pid*
-
-# Maven
-target/
-pom.xml.tag
-pom.xml.releaseBackup
-pom.xml.versionsBackup
-pom.xml.next
-release.properties
-dependency-reduced-pom.xml
-buildNumber.properties
-.mvn/timing.properties
-.mvn/wrapper/maven-wrapper.jar
-
-# Quarkus
-.quarkus/
-build/
-
-# IntelliJ IDEA
-.idea/
-*.iml
-*.iws
-*.ipr
-out/
 
 # Eclipse
-.classpath
-.project
-.settings/
-.metadata/
-bin/
-
-# VS Code
-.vscode/
-
-# NetBeans
-nbproject/
-nbactions.xml
-nb-configuration.xml
-
-# OS
-.DS_Store
-Thumbs.db
-
+# IntelliJ
+# IntelliJ IDEA
+# Java
+# Local environment
 # Logs
+# Maven
+# NetBeans
+# OS
+# OSX
+# Plugin directory
+# Quarkus
+# TLS Certificates
+# VS Code
+# Vim
+# Visual Studio Code
+# patch
+#Maven
+*.class
+*.ear
+*.iml
+*.ipr
+*.iws
+*.jar
 *.log
+*.nar
+*.orig
+*.rej
+*.swo
+*.swp
+*.war
+.DS_Store
+.certs/
+.classpath
+.env
+.factorypath
+.flattened-pom.xml
+.idea
+.idea/
+.metadata/
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+.project
+.quarkus/
+.settings/
+.vscode
+.vscode/
+/.quarkus/cli/plugins/
+Thumbs.db
+bin/
+build/
+buildNumber.properties
+dependency-reduced-pom.xml
+hs_err_pid*
+nb-configuration.xml
+nbactions.xml
+nbproject/
+out/
+pom.xml.next
+pom.xml.releaseBackup
+pom.xml.tag
+pom.xml.versionsBackup
+release.properties
+replay_pid*
+target/
