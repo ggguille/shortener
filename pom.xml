@@ -12,6 +12,7 @@
         <checkstyle.version>14.6.0</checkstyle.version>
         <compiler-plugin.version>3.16.0</compiler-plugin.version>
         <error-prone.version>2.54.0</error-prone.version>
+        <!-- No official Java 25 support: verified manually (detects MD5 and SQL injection). Re-run that demo when upgrading. -->
         <findsecbugs.version>1.14.0</findsecbugs.version>
         <google-java-format.version>2.0.0</google-java-format.version>
         <jacoco-plugin.version>0.8.16</jacoco-plugin.version>
