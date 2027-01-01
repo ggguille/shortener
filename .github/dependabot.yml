@@ -4,12 +4,54 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Madrid"
+    # Version updates only: security updates are never delayed by cooldown.
     cooldown:
       default-days: 7
+    open-pull-requests-limit: 5
+    # Minor and patch in one weekly PR. Major updates and security updates
+    # stay out of the group and get their own PRs.
+    groups:
+      maven-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "java"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Madrid"
+    # Version updates only: security updates are never delayed by cooldown.
     cooldown:
       default-days: 7
+    open-pull-requests-limit: 5
+    # Minor and patch in one weekly PR. Major updates and security updates
+    # stay out of the group and get their own PRs.
+    groups:
+      actions-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "github-actions"
